@@ -142,3 +142,4 @@
 @media (prefers-reduced-motion:reduce){.dc *{animation:none!important;transition:none!important}}
 .dc-embed .dc-top{padding-top:.6rem}
 .dc-embed{min-height:100%}
+.dc-embed::before{position:absolute}
