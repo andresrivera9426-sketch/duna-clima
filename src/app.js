@@ -33,7 +33,7 @@ export const defaultHost = {
 export async function mount(root, hostIn = {}) {
   injectCss();
   const host = { ...defaultHost, ...hostIn };
-  const el = document.createElement('div'); el.className = 'dc'; root.append(el);
+  const el = document.createElement('div'); el.className = 'dc' + (host.embedded ? ' dc-embed' : ''); root.append(el);
   let place = LS.get('place', null), data = null, A = null, timer = null, mapApi = null;
   const saved = () => LS.get('places', []);
 
@@ -255,7 +255,7 @@ export async function mount(root, hostIn = {}) {
     try {
       const txt = await host.ia(AI_PROMPT(aiBrief(place.name, data, A)));
       if (txt == null) { out.innerHTML = `<p>La IA DUNA usa tu cuenta de DUNA. <a class="dc-link" href="https://andresrivera9426-sketch.github.io/duna/" target="_blank" rel="noopener">Inicia sesión en DUNA</a> en este navegador y vuelve aquí. Mientras tanto, arriba tienes el plan calculado.</p>`; return; }
-      out.innerHTML = '<div class="dc-md">' + esc(txt).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^\s*[•*-]\s+/gm, '• ').replace(/\n/g, '<br>') + '</div><small class="dc-fine">IA DUNA · revisa los datos antes de decidir.</small>';
+      out.innerHTML = '<div class="dc-md">' + esc(txt).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/^\s*[•*-]\s+/gm, '• ').replace(/\n/g, '<br>') + '</div><small class="dc-fine">IA DUNA · revisa los datos antes de decidir.</small>';
     } catch (e) { out.innerHTML = `<p class="dc-fine">${esc(e.message || 'La IA DUNA no respondió. Intenta de nuevo.')}</p>`; }
     finally { b.disabled = false; }
   }

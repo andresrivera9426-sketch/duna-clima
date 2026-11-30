@@ -140,3 +140,5 @@
 .dc-sp{display:flex;gap:.4rem;margin-bottom:.35rem}.dc-sp button:first-child{flex:1;text-align:left;background:rgba(255,255,255,.12);border:0;border-radius:12px;padding:.6rem .8rem}.dc-x{background:none;border:0;width:40px}
 .dc-toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translateX(-50%);background:#1d2142;color:#fff;padding:.7rem 1rem;border-radius:14px;z-index:2147483001;font:14px system-ui;max-width:90vw;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 @media (prefers-reduced-motion:reduce){.dc *{animation:none!important;transition:none!important}}
+.dc-embed .dc-top{padding-top:.6rem}
+.dc-embed{min-height:100%}

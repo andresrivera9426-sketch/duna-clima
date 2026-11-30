@@ -1,7 +1,7 @@
 {
   "name": "duna-clima",
   "version": "1.0.0",
-  "description": "",
+  "description": "DUNA Clima — extensión de clima de DUNA",
   "main": "index.js",
   "directories": {
     "test": "tests"
@@ -10,9 +10,9 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
-  "author": "",
+  "author": "Miguel Andres Losada Rivera",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",
     "esbuild": "^0.28.2",

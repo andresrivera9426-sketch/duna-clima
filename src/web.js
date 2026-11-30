@@ -11,6 +11,7 @@ async function client() {
 const host = {
   async ia(text) {
     const c = await client(); const { data: { session } } = await c.auth.getSession(); if (!session) return null;
+    if (!localStorage.getItem('duna-clima-iaok')) { if (!confirm('IA DUNA procesa en un servicio externo de IA los datos del clima de este lugar (no tus datos personales) para armar tu plan del día. ¿Continuar?')) throw new Error('Plan con IA cancelado.'); localStorage.setItem('duna-clima-iaok', '1'); }
     const { data, error } = await c.functions.invoke('ia', { body: { mode: 'chat', text } });
     if (error) { let m = ''; try { m = (await error.context?.json())?.error; } catch {} throw new Error(m || 'La IA DUNA no respondió. Intenta de nuevo.'); }
     return data?.text || '';
